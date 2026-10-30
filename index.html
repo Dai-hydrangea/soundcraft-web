@@ -69,14 +69,19 @@ h2 { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 8px
 h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
 
 /* Header — sticky so Start/Stop is always accessible */
-#header { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); padding: 9px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+#header { position: sticky; top: 0; z-index: 100; background: var(--bg); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); padding: 9px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 #header h1.wordmark { flex: 0 0 auto; font-size: 17px; font-weight: 600; letter-spacing: .2px; color: var(--text); display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; overflow: hidden; }
-#header h1.wordmark span[data-i18n="app_title"] { display: none; } /* ♪のみ残して1行に収める */
+#header h1.wordmark span[data-i18n="app_title"] { display: inline; } /* iPhone版に合わせ SoundCraft を表示 */
 .logo-note { color: var(--accent); font-size: 20px; font-weight: 700; }
 #a4-ctrl { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); margin-left: auto; flex: 0 0 auto; }
 .a4-label { font-weight: 600; letter-spacing: .3px; }
 #a4-val { color: var(--accent); font-weight: 700; min-width: 42px; text-align: right; }
 #header #start-btn { padding: 7px 12px; font-size: 13px; flex: 0 0 auto; white-space: nowrap; }
+/* スキンピル (iPhone TopHeader 準拠: パレット + 「スキン」・アクセント色・12%背景カプセル) */
+.skin-pill { flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; padding:5px 8px; border:none; border-radius:999px;
+  background: var(--surface2); background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
+.skin-pill svg { width:12px; height:12px; }
 #header #theme-toggle { flex: 0 0 auto; }
 /* iOS風の細いA4スライダー */
 #a4-slider { -webkit-appearance: none; appearance: none; width: 60px; height: 4px; border-radius: 2px; background: var(--surface2); outline: none; cursor: pointer; }
@@ -86,6 +91,7 @@ h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px;
 /* Tabs — sticky below header */
 /* iOS風 下部アイコンタブバー */
 #tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: flex;
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   backdrop-filter: saturate(1.5) blur(16px); -webkit-backdrop-filter: saturate(1.5) blur(16px);
   border-top: 1px solid var(--border);
@@ -118,9 +124,11 @@ h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px;
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: var(--card-shadow); }
 /* チューナータブ内蔵メトロノーム */
 #metro-mini-card .metro-mini-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+#metro-mini-card .metro-mini-top h2 { color: var(--text); }  /* iPhone: 黒見出し(teal廃止) */
+.metro-mini-icon { width: 20px; height: 20px; color: var(--text2); flex: 0 0 auto; }
 .metro-mini-dots { font-size: 15px; letter-spacing: 2px; color: var(--accent); font-family: ui-monospace, monospace; }
 .metro-mini-row { display: flex; align-items: center; gap: 18px; justify-content: center; }
-.metro-play-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; flex: 0 0 auto; background: var(--danger); color: #fff; font-size: 21px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 7px rgba(0,0,0,.2); transition: transform .1s; }
+.metro-play-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; flex: 0 0 auto; background: #4a90d0; color: #fff; font-size: 21px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 7px rgba(0,0,0,.2); transition: transform .1s; }
 .metro-play-btn:active { transform: scale(.92); }
 .metro-bpm-box { display: flex; align-items: center; gap: 14px; }
 .metro-step-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
@@ -179,7 +187,7 @@ h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px;
 .metro-dial .dial-title { font-size: 9px; color: var(--text2); letter-spacing: 0.5px; }
 .metro-dial .dial-val { font-size: 12px; font-weight: 700; max-width: 62px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .metro-play-slot { justify-self: center; position: relative; width: 82px; height: 82px; }
-.metro-play { position: absolute; inset: 0; width: 82px; height: 82px; border-radius: 50%; border: none; cursor: pointer;
+.metro-play { position: absolute; top:0; right:0; bottom:0; left:0; width: 82px; height: 82px; border-radius: 50%; border: none; cursor: pointer;
   background: var(--accent2); color: #fff; font-size: 30px; line-height: 1; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 3px 10px rgba(0,0,0,.22); -webkit-tap-highlight-color: transparent; transition: transform .1s; }
 .metro-play:active { transform: scale(.93); }
@@ -187,9 +195,9 @@ h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px;
 .metro-play--tap { background: var(--surface2); color: var(--text2); font-size: 24px; }
 
 /* ===== メトロノーム ボトムシート ===== */
-.metro-sheet { position: fixed; inset: 0; z-index: 200; }
+.metro-sheet { position: fixed; top:0; right:0; bottom:0; left:0; z-index: 200; }
 .metro-sheet[hidden] { display: none; }
-.metro-sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+.metro-sheet-backdrop { position: absolute; top:0; right:0; bottom:0; left:0; background: rgba(0,0,0,.35); }
 .metro-sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-top-left-radius: 20px; border-top-right-radius: 20px;
   padding: 10px 18px 32px; box-shadow: 0 -4px 20px rgba(0,0,0,.18); max-width: 700px; margin: 0 auto; animation: metroSheetUp .22s ease; }
 @keyframes metroSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
@@ -204,8 +212,8 @@ h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px;
 .metro-sheet-body .sig-subhead { font-size: 12px; color: var(--text2); margin: 14px 0 6px; }
 
 /* Safari マイク許可ヒント */
-.mic-safari-hint { display: flex; align-items: flex-start; gap: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: 12px;
+.mic-safari-hint { display: flex; align-items: flex-start; gap: 8px; background: var(--surface); background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border: 1px solid var(--border); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: 12px;
   padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: var(--text2); }
 .mic-safari-hint[hidden] { display: none; }
 .mic-safari-hint #mic-safari-hint-text { flex: 1; }
@@ -222,17 +230,29 @@ h3 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px;
 /* チューナー音名表示をiOS風に(見出しなし・音名が主役) */
 #now-display h2 { display: none; }
 #now-display #rms-display { display: none; }
-#now-note { font-size: 66px; font-weight: 700; color: var(--accent); line-height: 1; min-height: 70px; letter-spacing: -1px; margin-top: 0; }
+#now-note { font-size: 92px; font-weight: 800; color: var(--accent); line-height: 1; min-height: 100px; letter-spacing: -1px; margin-top: 4px;
+  font-family: ui-rounded, 'SF Pro Rounded', -apple-system, 'Hiragino Maru Gothic ProN', 'Quicksand', system-ui, sans-serif;
+  text-shadow: 0 2px 1px rgba(0,0,0,.08); transition: color .15s; }
 #now-cents { display: block; text-align: center; font-size: 18px; font-weight: 600; margin: 0 0 2px; color: var(--text2); font-variant-numeric: tabular-nums; }
 #now-cents.center { color: var(--accent2); }
 #now-cents.sharp  { color: var(--danger); }
 #now-cents.flat   { color: #4a90d0; }
-#tuner-canvas { width: 100%; height: 44px; }
+/* チューナー計器: iPhoneシンプル版のクリーンなレール(カプセル溝＋中央±5¢緑ゾーン＋中心線＋カプセル針) */
+#tuner-rail { position:relative; width:100%; max-width:320px; height:26px; margin:10px auto 2px; }
+#tuner-rail .tr-track { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:14px; border-radius:999px;
+  background:var(--surface2); box-shadow:inset 0 1px 2px rgba(0,0,0,.1); }
+#tuner-rail .tr-zone { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:11%; height:14px; border-radius:999px;
+  background:rgba(95,165,115,.24); }
+#tuner-rail .tr-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:1.5px; height:26px; background:var(--text2); opacity:.4; }
+#tuner-rail .tr-needle { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:6px; height:26px; border-radius:999px;
+  background:var(--border); box-shadow:0 1px 3px rgba(0,0,0,.28); }
+.tr-labels { display:flex; justify-content:space-between; width:100%; max-width:320px; margin:0 auto; font-size:11px; color:var(--text2);
+  font-variant-numeric:tabular-nums; }
 
 #state-badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: .5px; margin-top: 4px; }
 #state-badge.silent { background: var(--surface2); color: var(--text2); }
-#state-badge.attack { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
-#state-badge.stable { background: color-mix(in srgb, var(--accent2) 22%, transparent); color: var(--accent2); }
+#state-badge.attack { background: var(--surface2); background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
+#state-badge.stable { background: var(--surface2); background: color-mix(in srgb, var(--accent2) 22%, transparent); color: var(--accent2); }
 
 /* Note table */
 #note-table-wrap { overflow-y: auto; max-height: 280px; }
@@ -416,6 +436,57 @@ tr:last-child td { border-bottom: none; }
 </head>
 <body>
 
+<script>
+/* ───────────────────────────────────────────────────────────
+   flex-gap 後方互換シム (古いWebView = Chromium<84 でだけ作動)
+   古い端末では flexbox の gap が無視され要素が密着/重なる。
+   gap宣言はCSSにそのまま残し、未対応時だけ隣接兄弟marginで等価再現する。
+   grid の gap は Chrome 80 でも効くので触らない。
+   ─────────────────────────────────────────────────────────── */
+(function(){
+  try {
+    var t = document.createElement('div');
+    t.style.cssText = 'display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden;height:auto';
+    t.appendChild(document.createElement('div'));
+    t.appendChild(document.createElement('div'));
+    (document.body || document.documentElement).appendChild(t);
+    var supported = t.scrollHeight === 1; // gapが効けば2子+1px=1px差
+    if (t.parentNode) t.parentNode.removeChild(t);
+    if (supported) return;               // モダンブラウザ: 何もしない
+    document.documentElement.classList.add('no-flexgap');
+
+    var out = [];
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rules;
+      try { rules = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      if (!rules) continue;
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.type !== 1 || !r.style) continue;        // CSSStyleRule のみ
+        var st = r.style;
+        var gap = st.gap || st.columnGap || st.rowGap;
+        if (!gap) continue;
+        if ((st.display || '').indexOf('grid') >= 0) continue; // grid gapはOK
+        if (!r.selectorText) continue;
+        var rg = st.rowGap || st.gap, cg = st.columnGap || st.gap;
+        var col  = (st.flexDirection || '').indexOf('column') >= 0;
+        var wrap = (st.flexWrap || '').indexOf('wrap') >= 0;
+        var decl = col ? ('margin-top:' + (rg || gap) + ';')
+                       : ('margin-left:' + (cg || gap) + ';');
+        if (wrap) decl = 'margin-top:' + (rg || gap) + ';margin-left:' + (cg || gap) + ';';
+        var sel = r.selectorText.split(',').map(function(x){ return x.trim() + ' > * + *'; }).join(',');
+        out.push(sel + '{' + decl + '}');
+      }
+    }
+    if (out.length) {
+      var el = document.createElement('style');
+      el.textContent = out.join('\n');
+      document.head.appendChild(el);
+    }
+  } catch (e) { /* シム失敗は握りつぶす(本体動作に影響させない) */ }
+})();
+</script>
+
 <div id="header">
   <h1 class="wordmark"><span class="logo-note">♪</span><span data-i18n="app_title">SoundCraft</span></h1>
   <div id="a4-ctrl">
@@ -423,21 +494,23 @@ tr:last-child td { border-bottom: none; }
     <input type="range" id="a4-slider" min="415" max="446" value="442" step="1">
     <span id="a4-val">442 Hz</span>
   </div>
-  <button class="btn btn-outline" id="theme-toggle" title="ライト/ダーク切替" aria-label="テーマ切替" style="padding:6px 9px;font-size:14px;">🌙</button>
-  <button class="btn btn-primary" id="start-btn" data-i18n="mic_start">マイク開始</button>
+  <button class="skin-pill" id="skin-btn" type="button" aria-label="スキンを選ぶ">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.49 2 2 6.04 2 11c0 3.9 3.2 7 7.5 7 .83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1-.24-.27-.39-.62-.39-1 0-.83.67-1.5 1.5-1.5H13.5C16.54 11.5 19 9.04 19 6c0-2.42-3.13-4-7-4zm-5.5 9A1.5 1.5 0 1 1 8 9.5 1.5 1.5 0 0 1 6.5 11zm3-4A1.5 1.5 0 1 1 11 5.5 1.5 1.5 0 0 1 9.5 7zm5 0A1.5 1.5 0 1 1 16 5.5 1.5 1.5 0 0 1 14.5 7z"/></svg>
+    <span>スキン</span>
+  </button>
+  <button class="btn btn-primary" id="start-btn" data-i18n="mic_start" style="display:none;">マイク開始</button>
 </div>
 <script>
 // ===== テーマ切替 (paper / dark) =====
 (function(){
   var root = document.documentElement;
   var meta = document.getElementById('meta-theme-color');
-  var btn  = document.getElementById('theme-toggle');
+  var btn  = document.getElementById('skin-btn');  // スキンボタン(暫定でライト/ダーク切替・9種テーマは後日)
   var BG   = { light:'#fdfcf9', dark:'#1a1a1c' };
   function cur(){ return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function apply(t){
     root.setAttribute('data-theme', t);
     if (meta) meta.setAttribute('content', BG[t]);
-    if (btn)  btn.textContent = (t === 'dark') ? '☀️' : '🌙';
     try { localStorage.setItem('sc-theme', t); } catch(e){}
   }
   apply(cur());
@@ -548,22 +621,23 @@ tr:last-child td { border-bottom: none; }
 #ref-card .ref-head-playing[hidden] { display:none; }
 .ref-slider-row { display:flex; align-items:center; gap:8px; }
 .ref-play-btn { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer;
-  background:var(--accent2); color:#fff; font-size:17px; line-height:1; display:flex; align-items:center; justify-content:center;
+  background:#4a90d0; color:#fff; font-size:17px; line-height:1; display:flex; align-items:center; justify-content:center;
   box-shadow:0 2px 6px rgba(0,0,0,.18); -webkit-tap-highlight-color:transparent; }
 .ref-play-btn.playing { background:var(--danger); }
 .ref-rail { position:relative; flex:1 1 auto; min-width:0; height:44px; border-radius:22px;
   background:var(--surface2); border:1px solid var(--border); overflow:hidden; touch-action:none; -webkit-tap-highlight-color:transparent; }
 .ref-rail .ref-thumb { position:absolute; top:4px; bottom:4px; border-radius:18px; background:var(--accent);
   box-shadow:0 1px 3px rgba(0,0,0,.25); transition:left .16s cubic-bezier(.3,.7,.3,1.2); z-index:1; pointer-events:none; }
-.ref-rail .ref-cells { position:absolute; inset:0; display:flex; z-index:2; }
+.ref-rail .ref-cells { position:absolute; top:0; right:0; bottom:0; left:0; display:flex; z-index:2; }
 .ref-rail .ref-cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center;
   font-size:11px; font-weight:700; color:var(--text2); cursor:pointer; }
 .ref-rail .ref-cell.sel { color:#fff; }
-.ref-oct { flex:0 0 auto; display:flex; align-items:center; gap:4px; }
-.ref-oct-step { width:30px; height:30px; border-radius:50%; border:1px solid var(--border); background:var(--surface2);
-  color:var(--accent); font-size:16px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center;
-  -webkit-tap-highlight-color:transparent; }
-.ref-oct-val { min-width:16px; text-align:center; font-size:15px; font-weight:700; color:var(--text); font-variant-numeric:tabular-nums; }
+/* オクターブ: iPhoneシンプル版の「現在値中心・3スライド窓」セグメント */
+.ref-oct-seg { flex:0 0 auto; display:flex; align-items:center; gap:2px; background:var(--surface2); border-radius:12px; padding:4px; }
+.ref-oct-seg .oct-cell { min-width:26px; height:32px; display:flex; align-items:center; justify-content:center;
+  font-size:15px; font-weight:600; color:var(--text2); border-radius:8px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  font-variant-numeric:tabular-nums; }
+.ref-oct-seg .oct-cell.sel { color:var(--accent); font-weight:800; background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.08); }
 #ref-card .ref-hint { font-size:11px; color:var(--text2); text-align:center; margin-top:10px; }
 </style>
 <!-- 計測タブ -->
@@ -580,8 +654,14 @@ tr:last-child td { border-bottom: none; }
     <h2 data-i18n="current_note">現在の音</h2>
     <div id="now-note">—</div>
     <div id="now-cents">— ¢</div>
-    <canvas id="tuner-canvas"></canvas>
-    <div id="state-badge" class="silent">SILENT</div>
+    <div id="tuner-rail">
+      <div class="tr-track"></div>
+      <div class="tr-zone"></div>
+      <div class="tr-center"></div>
+      <div class="tr-needle" id="tr-needle"></div>
+    </div>
+    <div class="tr-labels"><span>-50</span><span>0</span><span>+50</span></div>
+    <div id="state-badge" class="silent" style="display:none;">SILENT</div>
     <div id="rms-display" style="font-size:13px;color:var(--accent);margin-top:6px;font-family:monospace;">—</div>
     </div><!-- /tuner-main -->
     </div><!-- /tuner-row -->
@@ -612,17 +692,14 @@ tr:last-child td { border-bottom: none; }
     <div class="ref-slider-row">
       <button class="ref-play-btn" id="ref-play-btn" type="button" aria-label="Play/Stop">▶</button>
       <div class="ref-rail" id="ref-rail" aria-label="基準音"></div>
-      <div class="ref-oct" id="ref-oct-sel" aria-label="オクターブ">
-        <button class="ref-oct-step" id="ref-oct-dec" type="button" aria-label="octave down">−</button>
-        <span class="ref-oct-val" id="ref-oct-val">4</span>
-        <button class="ref-oct-step" id="ref-oct-inc" type="button" aria-label="octave up">＋</button>
-      </div>
+      <div class="ref-oct-seg" id="ref-oct-sel" aria-label="オクターブ"></div>
     </div>
   </div>
   <!-- メトロノーム (チューナータブ内蔵・エンジンはリズムタブと共有) -->
-  <div class="card" id="metro-mini-card">
+  <div class="card no-collapse" id="metro-mini-card">
     <div class="metro-mini-top">
       <h2 data-i18n="metro_title" style="margin:0">メトロノーム</h2>
+      <svg class="metro-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l3 18H6z"/><path d="M12 7l3.5 10"/></svg>
     </div>
     <div id="metro-pendulum" aria-hidden="true">
       <div class="pend-base"></div>
@@ -2220,7 +2297,7 @@ function setLanguage(lang) {
 // 定数・設定
 // ============================================================
 const GERMAN  = ['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
-const ENGLISH = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const ENGLISH = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];  // iPhoneシンプル版に合わせ全フラット表記
 let useGerman = false;         // true=ドイツ音名, false=英語音名
 let masterVolume = 3.0;        // マスター音量倍率 (0〜6.0・リミッターでクリップ防止)
 const MIDI_MIN = 40; // E2 (低声域・管楽器低音対応)
@@ -2730,6 +2807,23 @@ function makeLimiter(){
   return c;
 }
 
+// 静的ソフトクリップ (和音バス用): DynamicsCompressorはゲインが時間変化し
+// 和音の倍音うなりに同期してポンピング=「波打つ」音を生む。
+// 代わりに時間変化しないWaveShaperで、しきい値以下は完全リニア(無着色)・
+// 超えた分だけ滑らかに天井へ寄せる=クリップ防止のみ。うなり増幅ゼロ。
+function makeSoftClip(th){
+  th = th || 0.8;
+  const n = 2048, curve = new Float32Array(n);
+  for (let i = 0; i < n; i++){
+    const x = (i / (n - 1)) * 2 - 1;
+    const ax = Math.abs(x), s = x < 0 ? -1 : 1;
+    curve[i] = ax <= th ? x : s * (th + (1 - th) * Math.tanh((ax - th) / (1 - th)));
+  }
+  const ws = audioCtx.createWaveShaper();
+  ws.curve = curve; ws.oversample = '2x';
+  return ws;
+}
+
 let refToneOsc = null, refToneGain = null, refToneMidi = null, refToneOct = 4;
 
 // 基準音 (iPhone CompactNoteSlider 準拠): ▶再生 + 横レール(12音・つまみスライド) + オクターブ±
@@ -2745,7 +2839,23 @@ function updateRefHead() {
   if (noteEl) { noteEl.textContent = noteLabel(selectedRefMidi()) + refOct; noteEl.classList.toggle('playing', playing); }
   const playingEl = document.getElementById('ref-head-playing'); if (playingEl) playingEl.hidden = !playing;
   const pb = document.getElementById('ref-play-btn'); if (pb) { pb.classList.toggle('playing', playing); pb.textContent = playing ? '■' : '▶'; }
-  const ov = document.getElementById('ref-oct-val'); if (ov) ov.textContent = refOct;
+  renderRefOct();
+}
+
+// iPhoneシンプル版: 現在オクターブを中心に3つ出すスライド窓(3 4 5)
+function renderRefOct() {
+  const seg = document.getElementById('ref-oct-sel');
+  if (!seg) return;
+  const base = Math.min(Math.max(refOct - 1, REF_OCT_MIN), REF_OCT_MAX - 2);
+  seg.innerHTML = '';
+  for (let k = 0; k < 3; k++) {
+    const o = base + k;
+    const cell = document.createElement('div');
+    cell.className = 'oct-cell' + (o === refOct ? ' sel' : '');
+    cell.textContent = o;
+    cell.addEventListener('click', () => setRefOct(o));
+    seg.appendChild(cell);
+  }
 }
 
 function renderRefRail() {
@@ -2822,8 +2932,6 @@ function toggleRefPlay() {
   rail.addEventListener('pointerup', () => { dragging = false; });
   rail.addEventListener('pointercancel', () => { dragging = false; });
   const pb = document.getElementById('ref-play-btn'); if (pb) pb.addEventListener('click', toggleRefPlay);
-  const dec = document.getElementById('ref-oct-dec'); if (dec) dec.addEventListener('click', () => setRefOct(refOct - 1));
-  const inc = document.getElementById('ref-oct-inc'); if (inc) inc.addEventListener('click', () => setRefOct(refOct + 1));
 })();
 
 function playRefToneManual(midi) {
@@ -3376,7 +3484,11 @@ function finalizeNote() {
 // UI描画
 // ============================================================
 function updateNowDisplay(label, cents) {
-  document.getElementById('now-note').textContent = label || '—';
+  const noteEl = document.getElementById('now-note');
+  noteEl.textContent = label || '—';
+  // iPhoneシンプル版: 音名を音程で色付け (合えば緑 / 高め赤 / 低め青)
+  noteEl.style.color = (cents === null || label == null) ? 'var(--accent)'
+    : (Math.abs(cents) < 10 ? 'var(--accent2)' : (cents > 0 ? 'var(--danger)' : '#4a90d0'));
   const el = document.getElementById('now-cents');
   if (cents === null) {
     el.textContent = '— ¢';
@@ -3410,7 +3522,22 @@ function setStateBadge(state) {
   el.textContent = map[state] || state;
 }
 
-// チューナーバー
+// チューナー計器(DOMレール): カプセル針を cents 位置へ + 音程で色分け
+function updateTunerRail(cents) {
+  const needle = document.getElementById('tr-needle');
+  if (!needle) return;
+  const silent = (typeof trackState !== 'undefined' && trackState === 'silent');
+  if (silent || cents === null || isNaN(cents)) {
+    needle.style.left = '50%';
+    needle.style.background = 'var(--border)';
+    return;
+  }
+  const p = Math.max(-50, Math.min(50, cents));
+  needle.style.left = (50 + p / 50 * 48) + '%';
+  needle.style.background = Math.abs(cents) < 10 ? 'var(--accent2)' : (cents > 0 ? 'var(--danger)' : '#4a90d0');
+}
+
+// チューナーバー(旧canvas: 練習フィードバックの prac-tuner でのみ使用)
 function drawTuner(cents, hz, canvasId) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
@@ -3951,9 +4078,13 @@ function startChordOsc() {
 
   const masterGain = audioCtx.createGain();
   masterGain.gain.value = 0;
+  // 和音バス: masterVolume(既定3.0)で大きく過入力→リミッターで潰して大音量を稼ぐ設計。
+  // 基準音と同じ深いブリックウォール(-24/20)で steady に制限。
+  // release を長め(0.35s)にして和音の倍音うなり(数Hz)にゲインが追従しない=ポンピング(波打ち)防止。
+  // ※ソフトクリップ(WaveShaper)は過入力2倍超で波形を矩形化しジャギジャギになるため使わない。
   const comp = audioCtx.createDynamicsCompressor();
-  comp.threshold.value = -12; comp.ratio.value = 8;
-  comp.attack.value = 0.003; comp.release.value = 0.1;
+  comp.threshold.value = -24; comp.ratio.value = 20;
+  comp.attack.value = 0.003; comp.release.value = 0.35;
   masterGain.connect(comp);
   comp.connect(audioCtx.destination);
 
@@ -4735,9 +4866,8 @@ function startTunerRAF() {
       if (smoothedPlayerHz) smoothedPlayerHz = null;
     }
 
-    // 計測タブのチューナー描画（60fps）
-    const cv = document.getElementById('tuner-canvas');
-    if (cv) drawTuner(mNeedle.pos, mNeedle.label, 'tuner-canvas');
+    // 計測タブのチューナー描画（60fps）: DOMレールの針を更新
+    updateTunerRail(mNeedle.pos);
     if (pracActive) {
       const pc = document.getElementById('prac-tuner');
       if (pc) drawTuner(pNeedle.pos, mNeedle.label, 'prac-tuner');
@@ -7538,17 +7668,15 @@ document.addEventListener('touchstart', resumeAudioCtx, { passive: true });
 (function autoMicOnLoad(){
   function tryStart(){ if (micAutoEnabled() && !isStarted) startMic().catch(function(){}); }
   function check(){
+    // iPhoneシンプル版と同じく「マイク自動ON」を既定にする(未設定時のみ)
+    if (localStorage.getItem('sc-mic-auto') === null) setMicAuto(true);
+    tryStart();  // 許可済みなら即開始 / 未許可でもここで許可プロンプトを試みる
     if (navigator.permissions && navigator.permissions.query) {
       navigator.permissions.query({ name: 'microphone' }).then(function(st){
-        if (st.state === 'granted') {
-          // 既に許可済みなら「常時ON」を既定にする(未設定時のみ)
-          if (localStorage.getItem('sc-mic-auto') === null) setMicAuto(true);
-          tryStart();
-        }
-        // 許可状態が変わったら追従(別タブで許可など)
+        // 許可状態が変わったら追従(別タブで許可・初回許可直後など)
         st.onchange = function(){ if (st.state === 'granted') tryStart(); };
-      }).catch(function(){ tryStart(); });
-    } else { tryStart(); }
+      }).catch(function(){});
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check);
   else check();
@@ -7642,7 +7770,7 @@ document.addEventListener('touchstart', resumeAudioCtx, { passive: true });
           ja: '音名が大きく表示されます。メーターの針が中央付近なら合格！色で音程の良さがわかります。',
           en: 'Note name shown large. Meter needle near center = in tune! Color shows pitch accuracy.',
           zh: '大字显示音名。表盘指针居中=音准！颜色显示准确度。' },
-        { target: '#tuner-canvas', pos: 'bottom',
+        { target: '#tuner-rail', pos: 'bottom',
           ja: 'チューナーメーター。スプリングダンパー方式で自然に動きます。バーの位置で音程のずれが直感的にわかります。',
           en: 'Tuner meter with spring-damper physics. The bar position intuitively shows pitch deviation.',
           zh: '弹簧阻尼调音器。条形位置直观显示音高偏差。' },

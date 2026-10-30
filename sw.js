@@ -1,6 +1,8 @@
 // Service Worker for 音程練習アプリ
-const CACHE = 'pitch-trainer-v54';
-const ASSETS = ['./', './manifest.json', './icon.svg'];
+const CACHE = 'pitch-trainer-v55';
+const ASSETS = ['./', './manifest.json', './icon.svg',
+  './icons/icon-192.png', './icons/icon-512.png',
+  './icons/icon-192-maskable.png', './icons/icon-512-maskable.png'];
 
 // インストール: キャッシュに保存
 self.addEventListener('install', e => {
